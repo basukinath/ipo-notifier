@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>IPO Digest: Upcoming/Open IPOs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: #0047AB;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .content {
+            padding: 20px;
+        }
+        .footer {
+            font-size: 12px;
+            color: #777;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #f2f2f2;
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .open {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .upcoming {
+            color: #0047AB;
+            font-weight: bold;
+        }
+        .closed {
+            color: #dc3545;
+        }
+        .planned {
+            color: #6c757d;
+        }
+        .unsubscribe-link {
+            color: #777;
+            text-decoration: none;
+        }
+        .unsubscribe-link:hover {
+            text-decoration: underline;
+        }
+        .ipo-card {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .ipo-card h3 {
+            margin-top: 0;
+            color: #0047AB;
+        }
+        .ipo-card .label {
+            font-weight: bold;
+            display: inline-block;
+            min-width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>IPO Digest - Upcoming Issues</h1>
+        <p th:text="${'For ' + currentDate}">For 17 Sep 2025</p>
+    </div>
+    
+    <div class="content">
+        <p>Here are the upcoming and open IPOs in the Indian market:</p>
+        
+        <!-- Table View of IPOs -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Type</th>
+                    <th>Open Date</th>
+                    <th>Close Date</th>
+                    <th>Price Band</th>
+                    <th>Lot Size</th>
+                    <th>Issue Size</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="ipo : ${ipoEvents}">
+                    <td th:text="${ipo.companyName}">Company Name</td>
+                    <td th:text="${ipo.type}">Mainboard</td>
+                    <td th:text="${#temporals.format(ipo.openDate, 'dd MMM')}">16 Sep</td>
+                    <td th:text="${#temporals.format(ipo.closeDate, 'dd MMM')}">18 Sep</td>
+                    <td th:text="${'₹' + ipo.priceBandMin + '–₹' + ipo.priceBandMax}">₹235–₹247</td>
+                    <td th:text="${ipo.lotSize}">48</td>
+                    <td th:text="${'₹' + ipo.issueSize + ' Cr'}">₹250 Cr</td>
+                    <td th:class="${ipo.status.name().toLowerCase()}" th:text="${ipo.status}">OPEN</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- Card View of IPOs -->
+        <div th:each="ipo : ${ipoEvents}" class="ipo-card">
+            <h3 th:text="${ipo.companyName}">Company Name</h3>
+            <p>
+                <span class="label">Type:</span> 
+                <span th:text="${ipo.type}">Mainboard</span>
+            </p>
+            <p>
+                <span class="label">Open Date:</span> 
+                <span th:text="${#temporals.format(ipo.openDate, 'dd MMM yyyy')}">16 Sep 2025</span>
+            </p>
+            <p>
+                <span class="label">Close Date:</span> 
+                <span th:text="${#temporals.format(ipo.closeDate, 'dd MMM yyyy')}">18 Sep 2025</span>
+            </p>
+            <p>
+                <span class="label">Price Band:</span> 
+                <span th:text="${'₹' + ipo.priceBandMin + '–₹' + ipo.priceBandMax}">₹235–₹247</span>
+            </p>
+            <p>
+                <span class="label">Lot Size:</span> 
+                <span th:text="${ipo.lotSize}">48</span>
+            </p>
+            <p>
+                <span class="label">Issue Size:</span> 
+                <span th:text="${'₹' + ipo.issueSize + ' Cr'}">₹250 Cr</span>
+            </p>
+            <p>
+                <span class="label">Exchanges:</span> 
+                <span th:text="${#strings.listJoin(ipo.exchanges, ', ')}">NSE, BSE</span>
+            </p>
+            <p>
+                <span class="label">Status:</span> 
+                <span th:class="${ipo.status.name().toLowerCase()}" th:text="${ipo.status}">OPEN</span>
+            </p>
+            <p th:if="${ipo.registrar != null}">
+                <span class="label">Registrar:</span> 
+                <span th:text="${ipo.registrar}">Link Intime</span>
+            </p>
+        </div>
+        
+        <p>Note: This information is for educational purposes only and does not constitute investment advice.</p>
+    </div>
+    
+    <div class="footer">
+        <p>© 2025 IPO Digest. All rights reserved.</p>
+        <p>
+            You're receiving this email as a subscriber. 
+            <a class="unsubscribe-link" th:href="${unsubscribeUrl}">Unsubscribe</a>
+        </p>
+        <p>This email was sent to <span th:text="${subscriberEmail}"></span></p>
+    </div>
+</body>
+</html>

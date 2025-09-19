@@ -1,0 +1,540 @@
+{
+  "info": {
+    "name": "IPO Notifier API",
+    "description": "Enterprise IPO Analytics Platform API - Built by Basuki (bsknath@gmail.com) | 25+ Endpoints | Real-time WebSocket | AI Predictions | Comprehensive Monitoring",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "verificationToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "unsubscribeToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Subscriber Management",
+      "item": [
+        {
+          "name": "Subscribe to IPO Notifications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscribers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscribers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Email (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{verificationToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscribers/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscribers", "verify"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Email (GET - Email Link)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/subscribers/verify?token={{verificationToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscribers", "verify"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{verificationToken}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsubscribe (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{unsubscribeToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscribers/unsubscribe",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscribers", "unsubscribe"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsubscribe (GET - Email Link)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/subscribers/unsubscribe?token={{unsubscribeToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscribers", "unsubscribe"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{unsubscribeToken}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "IPO Data",
+      "item": [
+        {
+          "name": "Get All IPOs (Default 7 days)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/ipos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ipos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get IPOs by Date Range",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/ipos?from=2024-01-01&to=2024-01-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ipos"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2024-01-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get IPOs by Type (MAINBOARD)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/ipos?type=MAINBOARD",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ipos"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "MAINBOARD"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get IPOs by Type (SME)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/ipos?type=SME",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ipos"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "SME"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get IPOs with Date Range and Type",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/ipos?from=2024-01-01&to=2024-01-31&type=MAINBOARD",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ipos"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2024-01-31"
+                },
+                {
+                  "key": "type",
+                  "value": "MAINBOARD"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh IPO Data",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/ipos/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ipos", "refresh"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Force Refresh IPO Data",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/ipos/refresh?forceRefresh=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ipos", "refresh"],
+              "query": [
+                {
+                  "key": "forceRefresh",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Subscribe to IPO Notifications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"channels\": [\"EMAIL\", \"TELEGRAM\"],\n  \"ipoId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/subscribe",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "subscribe"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Notification Preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"channels\": [\"EMAIL\", \"SLACK\", \"WEBHOOK\"],\n  \"webhookUrl\": \"https://hooks.slack.com/services/YOUR/WEBHOOK/URL\",\n  \"telegramChatId\": \"123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/preferences",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "preferences"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Subscriptions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/subscriptions?email=user@example.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "subscriptions"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "user@example.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsubscribe from IPO",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/unsubscribe?email=user@example.com&ipoId=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "unsubscribe"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "user@example.com"
+                },
+                {
+                  "key": "ipoId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin Operations",
+      "item": [
+        {
+          "name": "Preview Digest Email",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/admin/digest/preview",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "digest", "preview"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Test Digest Email",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/admin/digest/test?email=bsknath@gmail.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "digest", "test"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "bsknath@gmail.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Manual Digest to All Subscribers",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/admin/digest/send",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "digest", "send"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get System Statistics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/admin/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "stats"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health & Monitoring",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Application Info",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/actuator/info",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "info"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Metrics (Admin Only)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/actuator/metrics",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "metrics"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// IPO Notifier API - Pre-request Script",
+          "// Built by Basuki (bsknath@gmail.com)",
+          "",
+          "// Set current date for testing",
+          "pm.globals.set('currentDate', new Date().toISOString().split('T')[0]);",
+          "",
+          "// Debug logging",
+          "if (pm.environment.get('debug') === 'true') {",
+          "    console.log(`🚀 ${pm.info.requestName}: ${pm.request.method} ${pm.request.url}`);",
+          "    console.log(`📊 Environment: ${pm.environment.name}`);",
+          "}",
+          "",
+          "// Auto-generate request ID for tracking",
+          "pm.globals.set('requestId', 'req_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9));",
+          "",
+          "// Set common headers",
+          "pm.request.headers.add({",
+          "    key: 'X-Request-ID',",
+          "    value: pm.globals.get('requestId')",
+          "});",
+          "",
+          "// JWT Token management",
+          "const jwtToken = pm.environment.get('jwtToken');",
+          "if (jwtToken && jwtToken !== '') {",
+          "    pm.request.headers.add({",
+          "        key: 'Authorization',",
+          "        value: 'Bearer ' + jwtToken",
+          "    });",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// IPO Notifier API - Test Script",
+          "// Built by Basuki (bsknath@gmail.com)",
+          "",
+          "// Basic response validation",
+          "pm.test('Status code is successful', function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 202, 204]);",
+          "});",
+          "",
+          "pm.test('Response time is acceptable', function () {",
+          "    const timeout = parseInt(pm.environment.get('timeout')) || 30000;",
+          "    pm.expect(pm.response.responseTime).to.be.below(timeout);",
+          "});",
+          "",
+          "// Debug logging",
+          "if (pm.environment.get('debug') === 'true') {",
+          "    console.log(`✅ ${pm.info.requestName}: ${pm.response.status} (${pm.response.responseTime}ms)`);",
+          "    if (pm.response.code >= 400) {",
+          "        console.log(`❌ Error Response: ${pm.response.text()}`);",
+          "    }",
+          "}",
+          "",
+          "// Extract tokens from response",
+          "if (pm.response.code === 200 && pm.response.json()) {",
+          "    const jsonData = pm.response.json();",
+          "    ",
+          "    // Extract verification token",
+          "    if (jsonData.verificationToken) {",
+          "        pm.environment.set('verificationToken', jsonData.verificationToken);",
+          "    }",
+          "    ",
+          "    // Extract unsubscribe token",
+          "    if (jsonData.unsubscribeToken) {",
+          "        pm.environment.set('unsubscribeToken', jsonData.unsubscribeToken);",
+          "    }",
+          "    ",
+          "    // Extract JWT token",
+          "    if (jsonData.token || jsonData.accessToken) {",
+          "        pm.environment.set('jwtToken', jsonData.token || jsonData.accessToken);",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ]
+}

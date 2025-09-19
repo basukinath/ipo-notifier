@@ -1,0 +1,350 @@
+{
+  "info": {
+    "name": "IPO Notifier Enhanced API",
+    "description": "Complete API collection with Analytics, AI Predictions, and Reports",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "verificationToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "unsubscribeToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reportId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get Subscriber Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/subscribers/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "subscribers", "stats"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Subscriber Growth",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/subscribers/growth?period=30d",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "subscribers", "growth"],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "30d"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get IPO Performance",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/ipos/performance",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "ipos", "performance"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get IPO Trends",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/ipos/trends?timeframe=6m",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "ipos", "trends"],
+              "query": [
+                {
+                  "key": "timeframe",
+                  "value": "6m"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Email Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/emails/delivery-stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "emails", "delivery-stats"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Email Engagement",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/emails/engagement",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "emails", "engagement"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get System Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/system/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "system", "health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Track User Event",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/events/track?eventType=PAGE_VIEW&userId=1&eventData={\"page\":\"/ipos\"}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "events", "track"],
+              "query": [
+                {
+                  "key": "eventType",
+                  "value": "PAGE_VIEW"
+                },
+                {
+                  "key": "userId",
+                  "value": "1"
+                },
+                {
+                  "key": "eventData",
+                  "value": "{\"page\":\"/ipos\"}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AI Predictions",
+      "item": [
+        {
+          "name": "Predict IPO Success",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/predictions/ipo-success?symbol=TECHIN",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "predictions", "ipo-success"],
+              "query": [
+                {
+                  "key": "symbol",
+                  "value": "TECHIN"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Market Trends",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/predictions/market-trends",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "predictions", "market-trends"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Predict Subscriber Churn",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/predictions/subscriber-churn",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "predictions", "subscriber-churn"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Personalized Recommendations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/predictions/recommendations?subscriberId=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "predictions", "recommendations"],
+              "query": [
+                {
+                  "key": "subscriberId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assess IPO Risk",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/predictions/risk-assessment?ipoId=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "predictions", "risk-assessment"],
+              "query": [
+                {
+                  "key": "ipoId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Generate Custom Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reportType\": \"subscriber_analytics\",\n  \"fromDate\": \"2024-01-01\",\n  \"toDate\": \"2024-01-31\",\n  \"metrics\": [\"growth\", \"engagement\"],\n  \"groupBy\": \"daily\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/custom",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports", "custom"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Export Report (CSV)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/{{reportId}}/export?format=csv",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports", "{{reportId}}", "export"],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "csv"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Export Report (PDF)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/{{reportId}}/export?format=pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports", "{{reportId}}", "export"],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "pdf"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Report Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/summary?fromDate=2024-01-01&toDate=2024-01-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports", "summary"],
+              "query": [
+                {
+                  "key": "fromDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "toDate",
+                  "value": "2024-01-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Dashboard Data",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports", "dashboard"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set current date for testing",
+          "pm.globals.set('currentDate', new Date().toISOString().split('T')[0]);"
+        ]
+      }
+    }
+  ]
+}

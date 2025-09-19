@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>IPO Digest - Verify Your Email</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: #0047AB;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .content {
+            padding: 20px;
+        }
+        .footer {
+            font-size: 12px;
+            color: #777;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #0047AB;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>IPO Digest - Email Verification</h1>
+    </div>
+    <div class="content">
+        <p>Hello,</p>
+        
+        <p>Thank you for subscribing to IPO Digest. To complete your subscription and start receiving daily updates on upcoming IPOs in India, please verify your email by clicking the button below:</p>
+        
+        <p style="text-align: center;">
+            <a class="button" th:href="${verificationUrl}">Verify My Email</a>
+        </p>
+        
+        <p>This verification link will expire in 24 hours.</p>
+        
+        <p>If you didn't subscribe to IPO Digest, you can safely ignore this email.</p>
+        
+        <p>Best regards,<br/>
+        The IPO Digest Team</p>
+    </div>
+    <div class="footer">
+        <p>© 2025 IPO Digest. All rights reserved.</p>
+        <p>This email was sent to <span th:text="${email}"></span></p>
+    </div>
+</body>
+</html>

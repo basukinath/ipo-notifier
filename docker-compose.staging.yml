@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  mysql-staging:
+    image: mysql:8.0
+    container_name: ipo-notifier-mysql-staging
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD_STAGING}
+      MYSQL_DATABASE: ${MYSQL_DATABASE_STAGING}
+      MYSQL_USER: ${MYSQL_USER_STAGING}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD_STAGING}
+    volumes:
+      - mysql-staging-data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ipo-staging-network
+
+  app:
+    image: ${DOCKER_REGISTRY}/ipo-notifier:${BUILD_VERSION:-latest}
+    container_name: ipo-notifier-app-staging
+    restart: unless-stopped
+    depends_on:
+      mysql-staging:
+        condition: service_healthy
+    ports:
+      - "8081:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: staging
+      DB_HOST: mysql-staging
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE_STAGING}
+      DB_USERNAME: ${MYSQL_USER_STAGING}
+      DB_PASSWORD: ${MYSQL_PASSWORD_STAGING}
+      MAIL_HOST: ${MAIL_HOST_STAGING}
+      MAIL_USERNAME: ${MAIL_USERNAME_STAGING}
+      MAIL_PASSWORD: ${MAIL_PASSWORD_STAGING}
+      JWT_SECRET: ${JWT_SECRET_STAGING}
+      FINNHUB_API_KEY: ${FINNHUB_API_KEY_STAGING}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN_STAGING}
+      JAVA_OPTS: "-Xmx512m -Xms256m"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ipo-staging-network
+
+networks:
+  ipo-staging-network:
+    driver: bridge
+
+volumes:
+  mysql-staging-data:

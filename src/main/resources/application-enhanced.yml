@@ -1,0 +1,133 @@
+spring:
+  application:
+    name: ipo-notifier-enhanced
+  
+  # Database configuration
+  datasource:
+    url: jdbc:mysql://localhost:3306/ipo_notifier_enhanced?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # JPA configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  
+  # Flyway configuration
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  
+  # Cache configuration
+  cache:
+    type: simple
+    cache-names:
+      - ipoData
+      - subscriberStats
+      - emailTemplates
+      - analyticsData
+  
+  # Async configuration
+  task:
+    execution:
+      pool:
+        core-size: 5
+        max-size: 20
+        queue-capacity: 100
+    scheduling:
+      pool:
+        size: 5
+
+# Application specific configuration
+app:
+  # External API configuration
+  finnhub:
+    api:
+      key: ${FINNHUB_API_KEY:demo_key}
+      url: https://finnhub.io/api/v1/calendar/ipo
+  
+  # Email configuration
+  email:
+    from: ${EMAIL_FROM:noreply@iponotifier.com}
+    smtp:
+      host: ${SMTP_HOST:smtp.gmail.com}
+      port: ${SMTP_PORT:587}
+      username: ${SMTP_USERNAME:}
+      password: ${SMTP_PASSWORD:}
+  
+  # JWT configuration
+  jwt:
+    secret: ${JWT_SECRET:mySecretKey123456789012345678901234567890}
+    expiration-ms: ${JWT_EXPIRATION:86400000}
+  
+  # Feature flags
+  features:
+    analytics-enabled: ${ANALYTICS_ENABLED:true}
+    predictions-enabled: ${PREDICTIONS_ENABLED:true}
+    reports-enabled: ${REPORTS_ENABLED:true}
+    caching-enabled: ${CACHING_ENABLED:true}
+  
+  # Performance settings
+  performance:
+    max-concurrent-emails: ${MAX_CONCURRENT_EMAILS:50}
+    cache-ttl-minutes: ${CACHE_TTL:60}
+    batch-size: ${BATCH_SIZE:100}
+  
+  # Mock data for development
+  use-mock-data: ${USE_MOCK_DATA:false}
+
+# Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,loggers
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+        step: 10s
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: 0.5, 0.95, 0.99
+    tags:
+      application: ipo-notifier
+
+# Logging configuration
+logging:
+  level:
+    com.ipodigest.notifier: INFO
+    org.springframework.cache: DEBUG
+    org.springframework.scheduling: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/ipo-notifier-enhanced.log
+
+# Server configuration
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+  http2:
+    enabled: true

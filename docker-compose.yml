@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: ipo-notifier-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-ipo_notifier}
+      MYSQL_USER: ${MYSQL_USER:-ipouser}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-ipopassword}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-rootpassword}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - ipo-network
+
+  # Mailhog for email testing in development
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: ipo-notifier-mailhog
+    ports:
+      - "1025:1025"  # SMTP port
+      - "8025:8025"  # Web UI port
+    restart: unless-stopped
+    networks:
+      - ipo-network
+
+  # Application service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ipo-notifier-app
+    depends_on:
+      - mysql
+    ports:
+      - "8080:8080"
+    environment:
+      # Database configuration
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-ipo_notifier}
+      DB_USERNAME: ${MYSQL_USER:-ipouser}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-ipopassword}
+      
+      # Email configuration (using MailHog for development)
+      MAIL_HOST: ${MAIL_HOST:-mailhog}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      
+      # API keys and secrets
+      FINNHUB_API_KEY: ${FINNHUB_API_KEY:-demo}
+      JWT_SECRET: ${JWT_SECRET:-change-this-in-production-this-is-a-very-long-secure-key}
+      
+      # Application URL for email links
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      
+      # Spring profile
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      
+      # JVM Options
+      JAVA_OPTS: -Xmx512m -Xms256m
+    command: ["/usr/local/bin/wait-for-it", "mysql:3306", "--", "java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app/app.jar"]
+    restart: unless-stopped
+    networks:
+      - ipo-network
+
+networks:
+  ipo-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
